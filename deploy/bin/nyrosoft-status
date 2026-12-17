@@ -1,0 +1,4 @@
+#!/bin/sh
+# nyrosoft-status: show | check | discover | incident ... | maintenance ...  (see monitor/monitor.py)
+export NYROSOFT_STATUS_DATA="${NYROSOFT_STATUS_DATA:-/var/lib/nyrosoft-status}"
+exec /usr/bin/python3 /root/Project/StatusNyroSoft/monitor/monitor.py "$@"

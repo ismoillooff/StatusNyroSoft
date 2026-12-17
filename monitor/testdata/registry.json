@@ -1,0 +1,196 @@
+{
+ "site": {
+  "name": "NyroSoft",
+  "url": "https://status.nyrosoft.uz"
+ },
+ "projects": [
+  {
+   "id": "platform",
+   "name": {
+    "uz": "Platforma",
+    "ru": "Platforma"
+   },
+   "description": {
+    "uz": "Platforma loyihasi",
+    "ru": "Platforma"
+   },
+   "url": "https://example.uz",
+   "components": [
+    {
+     "id": "website",
+     "kind": "web",
+     "name": {
+      "uz": "Veb-sayt",
+      "ru": "Veb-sayt (ru)"
+     },
+     "description": {
+      "uz": "Veb-sayt tavsifi",
+      "ru": "Veb-sayt описание"
+     },
+     "check": {
+      "type": "http",
+      "host": "example.uz",
+      "path": "/"
+     },
+     "core": true
+    },
+    {
+     "id": "centers",
+     "kind": "web",
+     "name": {
+      "uz": "Kabinetlar",
+      "ru": "Kabinetlar (ru)"
+     },
+     "description": {
+      "uz": "Kabinetlar tavsifi",
+      "ru": "Kabinetlar описание"
+     },
+     "check": {
+      "type": "http",
+      "host": "probe.example.uz",
+      "path": "/"
+     },
+     "core": true
+    },
+    {
+     "id": "app",
+     "kind": "web",
+     "name": {
+      "uz": "Ilova",
+      "ru": "Ilova (ru)"
+     },
+     "description": {
+      "uz": "Ilova tavsifi",
+      "ru": "Ilova описание"
+     },
+     "check": {
+      "type": "http",
+      "host": "app.example.uz",
+      "path": "/"
+     },
+     "core": true
+    },
+    {
+     "id": "api",
+     "kind": "api",
+     "name": {
+      "uz": "API",
+      "ru": "API (ru)"
+     },
+     "description": {
+      "uz": "API tavsifi",
+      "ru": "API описание"
+     },
+     "check": {
+      "type": "http",
+      "host": "api.example.uz",
+      "path": "/health"
+     },
+     "core": true
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "name": {
+    "uz": "Xizmatlar",
+    "ru": "Xizmatlar"
+   },
+   "description": {
+    "uz": "Xizmatlar loyihasi",
+    "ru": "Xizmatlar"
+   },
+   "ports": [
+    8005
+   ],
+   "components": [
+    {
+     "id": "bot",
+     "kind": "bot",
+     "name": {
+      "uz": "Telegram bot",
+      "ru": "Telegram bot (ru)"
+     },
+     "description": {
+      "uz": "Telegram bot tavsifi",
+      "ru": "Telegram bot описание"
+     },
+     "check": {
+      "type": "systemd",
+      "unit": "example-bot.service"
+     }
+    },
+    {
+     "id": "database",
+     "kind": "infra",
+     "name": {
+      "uz": "Ma'lumotlar bazasi",
+      "ru": "Ma'lumotlar bazasi (ru)"
+     },
+     "description": {
+      "uz": "Ma'lumotlar bazasi tavsifi",
+      "ru": "Ma'lumotlar bazasi описание"
+     },
+     "check": {
+      "type": "tcp",
+      "port": 8009
+     }
+    }
+   ]
+  },
+  {
+   "id": "infrastructure",
+   "name": {
+    "uz": "Infratuzilma",
+    "ru": "Infratuzilma"
+   },
+   "description": {
+    "uz": "Infratuzilma loyihasi",
+    "ru": "Infratuzilma"
+   },
+   "domains": [
+    "www.example.uz"
+   ],
+   "kind": "shared",
+   "components": [
+    {
+     "id": "network",
+     "kind": "infra",
+     "name": {
+      "uz": "Tarmoq",
+      "ru": "Tarmoq (ru)"
+     },
+     "description": {
+      "uz": "Tarmoq tavsifi",
+      "ru": "Tarmoq описание"
+     },
+     "check": {
+      "type": "edge",
+      "url": "https://example.uz/"
+     }
+    },
+    {
+     "id": "backups",
+     "kind": "backup",
+     "name": {
+      "uz": "Zaxira nusxalar",
+      "ru": "Zaxira nusxalar (ru)"
+     },
+     "description": {
+      "uz": "Zaxira nusxalar tavsifi",
+      "ru": "Zaxira nusxalar описание"
+     },
+     "check": {
+      "type": "backup",
+      "path": "/nonexistent/last-backup.json"
+     }
+    }
+   ]
+  }
+ ],
+ "ignore": {
+  "units": [
+   "ignored.service"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+[Unit]
+Description=NyroSoft status monitor (writes status.json for status.nyrosoft.uz)
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# root: reads every certificate nginx uses (/etc/letsencrypt is root-only) and asks
+# systemctl about other projects' units. Everything else is read-only below.
+Environment=NYROSOFT_STATUS_DATA=/var/lib/nyrosoft-status
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /root/Project/StatusNyroSoft/monitor/monitor.py run
+Restart=always
+RestartSec=10
+
+StateDirectory=nyrosoft-status
+StateDirectoryMode=0755
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

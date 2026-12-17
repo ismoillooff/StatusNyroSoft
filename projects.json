@@ -1,0 +1,55 @@
+{
+  "projects": [
+    {
+      "id": "example",
+      "kind": "project",
+      "name": {
+        "uz": "Namuna loyiha",
+        "ru": "Пример проекта"
+      },
+      "description": {
+        "uz": "HTTP holatini tekshirish namunasi",
+        "ru": "Пример HTTP-проверки"
+      },
+      "url": "https://example.com",
+      "domains": [
+        "example.com"
+      ],
+      "components": [
+        {
+          "id": "example-web",
+          "kind": "web",
+          "icon": "website",
+          "criticality": "critical",
+          "name": {
+            "uz": "Veb-sayt",
+            "ru": "Веб-сайт"
+          },
+          "checks": [
+            {
+              "type": "http",
+              "host": "example.com",
+              "path": "/",
+              "expect": [
+                200
+              ]
+            }
+          ],
+          "description": {
+            "uz": "HTTPS bosh sahifa javobi",
+            "ru": "Ответ главной страницы HTTPS"
+          }
+        }
+      ]
+    }
+  ],
+  "version": 2,
+  "site": {
+    "name": {
+      "uz": "Namuna status sahifasi",
+      "ru": "Пример страницы статуса"
+    },
+    "url": "https://status.example.com",
+    "timezone": "Asia/Tashkent"
+  }
+}
